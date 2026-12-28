@@ -1,0 +1,332 @@
+{
+  "tool": "tomlproof",
+  "version": "1.0.0",
+  "file": "broken.toml",
+  "sha256": "4364370c4bec18fd264badc9348c9bc49a99836abafbf5e84becf39fc821afb8",
+  "bytes": 1867,
+  "lines": 42,
+  "stats": {
+    "tables": 1,
+    "keys": 6,
+    "arrays": 0,
+    "aots": 0,
+    "max_depth": 1
+  },
+  "verdict": "BROKEN",
+  "risk_score": 100,
+  "finding_count": 22,
+  "findings_by_severity": {
+    "high": 21,
+    "medium": 1,
+    "info": 0
+  },
+  "findings_by_code": {
+    "TP-007": 1,
+    "TP-008": 1,
+    "TP-009": 1,
+    "TP-010": 3,
+    "TP-011": 1,
+    "TP-012": 2,
+    "TP-013": 1,
+    "TP-014": 3,
+    "TP-016": 1,
+    "TP-017": 1,
+    "TP-018": 1,
+    "TP-019": 1,
+    "TP-021": 4,
+    "TP-022": 1
+  },
+  "credential_values_masked": 0,
+  "budgets": {
+    "max_bytes": 4194304,
+    "max_lines": 100000,
+    "max_line_bytes": 16384,
+    "max_depth": 128,
+    "max_nodes": 200000,
+    "max_findings": 400,
+    "manifest_cap": 400
+  },
+  "findings": [
+    {
+      "code": "TP-010",
+      "title": "float-shape",
+      "severity": "high",
+      "family": "numbers",
+      "line": 7,
+      "col": 11,
+      "evidence": "version = 0.1.5            # TP-012: YAML truthy? ",
+      "detail": "Float '0.1.5' needs digits on both sides of the dot (.5 and 5. are invalid).",
+      "remedy": "A float is malformed: .5 or 5. missing a digit on one side of the dot, a bare exponent, or a sign attached to a radix literal (+0x1F). Write 0.5, 5.0, 1e3."
+    },
+    {
+      "code": "TP-012",
+      "title": "truthy-refugee",
+      "severity": "high",
+      "family": "numbers",
+      "line": 10,
+      "col": 9,
+      "evidence": "debug = True                # TP-012 truthy refu",
+      "detail": "'True' is a YAML truthy word. TOML booleans are only lowercase true/false; 'True' is a hard error here. Quote it if it is text.",
+      "remedy": "A YAML truthy word (True, FALSE, yes, no, on, off) sits where a TOML value is expected. TOML booleans are only lowercase true/false; everything else is a hard error, not a coercion. Quote it if it is text."
+    },
+    {
+      "code": "TP-012",
+      "title": "truthy-refugee",
+      "severity": "high",
+      "family": "numbers",
+      "line": 11,
+      "col": 10,
+      "evidence": "listen = on                 # TP-012 again<U+000A>octal_",
+      "detail": "'on' is a YAML truthy word. TOML booleans are only lowercase true/false; 'on' is a hard error here. Quote it if it is text.",
+      "remedy": "A YAML truthy word (True, FALSE, yes, no, on, off) sits where a TOML value is expected. TOML booleans are only lowercase true/false; everything else is a hard error, not a coercion. Quote it if it is text."
+    },
+    {
+      "code": "TP-007",
+      "title": "leading-zero-integer",
+      "severity": "high",
+      "family": "numbers",
+      "line": 12,
+      "col": 15,
+      "evidence": "octal_habit = 0755          # TP-007 leading zero (NOT",
+      "detail": "Decimal integer '0755' has a leading zero; TOML rejects leading zeros (no octal interpretation like YAML).",
+      "remedy": "A decimal integer has a leading zero (01, -007). TOML rejects leading zeros outright - unlike YAML, which silently treats 0644 as an octal. Write 1 and 64."
+    },
+    {
+      "code": "TP-008",
+      "title": "int64-overflow-portability",
+      "severity": "medium",
+      "family": "numbers",
+      "line": 14,
+      "col": 8,
+      "evidence": "2 = 8080<U+000A>huge = 92233720368547758070  # TP-008 beyond 64",
+      "detail": "Integer '92233720368547758070' is outside the signed 64-bit range: Python loads it (arbitrary precision, spec-legal), Rust/Go/C consumers reject it.",
+      "remedy": "The integer is outside the signed 64-bit range -9223372036854775808..9223372036854775807. Python loads it losslessly (arbitrary precision - spec legal), but Rust/Go/C/Java TOML consumers error out. Split the value or store it as a string."
+    },
+    {
+      "code": "TP-009",
+      "title": "misplaced-underscore",
+      "severity": "high",
+      "family": "numbers",
+      "line": 16,
+      "col": 10,
+      "evidence": "bad_us = 1__0               # TP-009 underscore n",
+      "detail": "Underscore in '1__0' is not surrounded by digits.",
+      "remedy": "A _ number separator is not surrounded by digits (1__0, _1, 1_, 0x_1). Underscores sit strictly between digits. Remove them from the edges."
+    },
+    {
+      "code": "TP-010",
+      "title": "float-shape",
+      "severity": "high",
+      "family": "numbers",
+      "line": 17,
+      "col": 8,
+      "evidence": "n digits<U+000A>frac = .5                   # TP-010 needs digi",
+      "detail": "Float '.5' has a malformed integer part.",
+      "remedy": "A float is malformed: .5 or 5. missing a digit on one side of the dot, a bare exponent, or a sign attached to a radix literal (+0x1F). Write 0.5, 5.0, 1e3."
+    },
+    {
+      "code": "TP-010",
+      "title": "float-shape",
+      "severity": "high",
+      "family": "numbers",
+      "line": 18,
+      "col": 9,
+      "evidence": "frac2 = 5.                 # TP-010 same<U+000A>special",
+      "detail": "Float '5.' needs digits on both sides of the dot (.5 and 5. are invalid).",
+      "remedy": "A float is malformed: .5 or 5. missing a digit on one side of the dot, a bare exponent, or a sign attached to a radix literal (+0x1F). Write 0.5, 5.0, 1e3."
+    },
+    {
+      "code": "TP-011",
+      "title": "special-float-casing",
+      "severity": "high",
+      "family": "numbers",
+      "line": 19,
+      "col": 11,
+      "evidence": "special = +Inf              # TP-011 must be lower",
+      "detail": "Special float '+Inf' must be spelled inf or nan (lowercase) with an optional +/-.",
+      "remedy": "inf/nan special floats accept only lowercase spelling with an optional +/-. Inf, INF, Nan, Infinity are rejected. Write +inf, -inf, nan."
+    },
+    {
+      "code": "TP-018",
+      "title": "invalid-escape",
+      "severity": "high",
+      "family": "strings",
+      "line": 20,
+      "col": 13,
+      "evidence": "esc = \"bad \\q escape\"      # TP-018 no \\q in TOML<U+000A>on",
+      "detail": "Unknown escape \\q. Valid: \\b \\t \\n \\f \\r \\\" \\\\ \\uXXXX \\UXXXXXXXX.",
+      "remedy": "A backslash escape is not one of \\b \\t \\n \\f \\r \\\" \\\\ \\uXXXX \\UXXXXXXXX. TOML 1.0 has no \\e and no \\x - those arrive in TOML 1.1."
+    },
+    {
+      "code": "TP-019",
+      "title": "invalid-unicode-escape",
+      "severity": "high",
+      "family": "strings",
+      "line": 21,
+      "col": 16,
+      "evidence": "one11 = \"\\uD800\"           # TP-019 surrogate code poin",
+      "detail": "\\uD800 decodes to code point U+D800 (surrogate or above U+10FFFF).",
+      "remedy": "A \\u or \\U escape decodes to a surrogate code point (D800-DFFF) or beyond U+10FFFF. Fix the hex digits."
+    },
+    {
+      "code": "TP-016",
+      "title": "raw-control-char",
+      "severity": "high",
+      "family": "strings",
+      "line": 22,
+      "col": 13,
+      "evidence": "ctrl = \"raw <U+0001> control\"       # TP-016 raw U+0001 in ",
+      "detail": "Raw control character <U+0001> in basic string; only tab may appear raw.",
+      "remedy": "A raw control character (other than tab, and the newlines a multi-line string allows) or U+007F sits in a string or comment. Escape it or use a literal/multi-line form that permits it."
+    },
+    {
+      "code": "TP-017",
+      "title": "unterminated-string",
+      "severity": "high",
+      "family": "strings",
+      "line": 23,
+      "col": 56,
+      "evidence": "s to end of line<U+000A>launched = 2026-02-30      # TP-014 Feb",
+      "detail": "Basic string never closes before end of line/file.",
+      "remedy": "A string never closes before the line or file ends. Add the closing quote(s); remember multi-line strings close with three of the same quote."
+    },
+    {
+      "code": "TP-014",
+      "title": "datetime-out-of-range",
+      "severity": "high",
+      "family": "datetime",
+      "line": 24,
+      "col": 12,
+      "evidence": "launched = 2026-02-30      # TP-014 Feb 30 does not",
+      "detail": "Local date 2026-02-30 is rejected by the calendar: day is out of range for month.",
+      "remedy": "The literal parses shape-wise but the calendar rejects it (month 13, Feb 30, hour 24, second 61, year 0000, offset hours > 23). Use real values."
+    },
+    {
+      "code": "TP-014",
+      "title": "datetime-out-of-range",
+      "severity": "high",
+      "family": "datetime",
+      "line": 25,
+      "col": 8,
+      "evidence": "ot exist<U+000A>seen = 2026-13-01T10:00:00Z # TP-014 month 13<U+000A>c",
+      "detail": "Date-time 2026-13-01 is rejected by the calendar: month must be in 1..12.",
+      "remedy": "The literal parses shape-wise but the calendar rejects it (month 13, Feb 30, hour 24, second 61, year 0000, offset hours > 23). Use real values."
+    },
+    {
+      "code": "TP-014",
+      "title": "datetime-out-of-range",
+      "severity": "high",
+      "family": "datetime",
+      "line": 26,
+      "col": 9,
+      "evidence": "clock = 24:00:00           # TP-014 hour 24<U+000A>half",
+      "detail": "Time 24:00:00 is out of range (hour<=23, minute<=59, second<=60 leap).",
+      "remedy": "The literal parses shape-wise but the calendar rejects it (month 13, Feb 30, hour 24, second 61, year 0000, offset hours > 23). Use real values."
+    },
+    {
+      "code": "TP-013",
+      "title": "datetime-malformed",
+      "severity": "high",
+      "family": "datetime",
+      "line": 27,
+      "col": 19,
+      "evidence": "lf = 1979-05-27T07:32    # TP-013 TOML 1.0 requires seco",
+      "detail": "TOML 1.0 requires hh:mm:ss with seconds; seconds become optional only in TOML 1.1.",
+      "remedy": "A date/time literal does not match the four TOML shapes (offset date-time, local date-time, local date, local time). TOML 1.0 requires seconds; seconds become optional only in TOML 1.1."
+    },
+    {
+      "code": "TP-021",
+      "title": "inline-table-1.0",
+      "severity": "high",
+      "family": "structure",
+      "line": 28,
+      "col": 10,
+      "evidence": "inline = {<U+000A>  a = 1,<U+000A>}                 # TP-021 ne",
+      "detail": "Newline inside an inline table: invalid TOML 1.0 (single-line only), legal only in TOML 1.1. Every 1.0 parser - including Python's tomllib - rejects this file.",
+      "remedy": "A newline or trailing comma inside an inline table is invalid TOML 1.0 (single-line, no trailing comma) and valid only in TOML 1.1 - it breaks every 1.0 parser including Python's tomllib. Move entries out or upgrade your whole toolchain to 1.1."
+    },
+    {
+      "code": "TP-021",
+      "title": "inline-table-1.0",
+      "severity": "high",
+      "family": "structure",
+      "line": 28,
+      "col": 10,
+      "evidence": "inline = {<U+000A>  a = 1,<U+000A>}                 # TP-021 ne",
+      "detail": "Newline inside an inline table: invalid TOML 1.0 (single-line only), legal only in TOML 1.1. Every 1.0 parser - including Python's tomllib - rejects this file.",
+      "remedy": "A newline or trailing comma inside an inline table is invalid TOML 1.0 (single-line, no trailing comma) and valid only in TOML 1.1 - it breaks every 1.0 parser including Python's tomllib. Move entries out or upgrade your whole toolchain to 1.1."
+    },
+    {
+      "code": "TP-021",
+      "title": "inline-table-1.0",
+      "severity": "high",
+      "family": "structure",
+      "line": 28,
+      "col": 10,
+      "evidence": "inline = {<U+000A>  a = 1,<U+000A>}                 # TP-021 ne",
+      "detail": "Trailing comma in inline table: invalid TOML 1.0, legal only in TOML 1.1.",
+      "remedy": "A newline or trailing comma inside an inline table is invalid TOML 1.0 (single-line, no trailing comma) and valid only in TOML 1.1 - it breaks every 1.0 parser including Python's tomllib. Move entries out or upgrade your whole toolchain to 1.1."
+    },
+    {
+      "code": "TP-021",
+      "title": "inline-table-1.0",
+      "severity": "high",
+      "family": "structure",
+      "line": 31,
+      "col": 11,
+      "evidence": "inline2 = {a = 1,}          # TP-021 trailing comm",
+      "detail": "Trailing comma in inline table: invalid TOML 1.0, legal only in TOML 1.1.",
+      "remedy": "A newline or trailing comma inside an inline table is invalid TOML 1.0 (single-line, no trailing comma) and valid only in TOML 1.1 - it breaks every 1.0 parser including Python's tomllib. Move entries out or upgrade your whole toolchain to 1.1."
+    },
+    {
+      "code": "TP-022",
+      "title": "syntax-error",
+      "severity": "high",
+      "family": "structure",
+      "line": 34,
+      "col": 1,
+      "evidence": "y never closes<U+000A><U+000A>[server]<U+000A>host = \"a\"<U+000A>host = \"b\"          ",
+      "detail": "Expected ',' or ']' after array element, found [.",
+      "remedy": "Structural garbage: missing '=' between key and value, missing value, stray tokens after a value, unclosed array or inline table, empty table header, stray brackets or commas. Fix the line."
+    }
+  ],
+  "loads_as": [
+    {
+      "key": "project.ctrl",
+      "type": "string",
+      "value": "\"raw <U+0001> control\"",
+      "masked": false
+    },
+    {
+      "key": "project.huge",
+      "type": "integer",
+      "value": "92233720368547758070",
+      "masked": false
+    },
+    {
+      "key": "project.inline",
+      "type": "table",
+      "value": "{ a=('integer', 1) }",
+      "masked": false
+    },
+    {
+      "key": "project.inline2",
+      "type": "table",
+      "value": "{ a=('integer', 1) }",
+      "masked": false
+    },
+    {
+      "key": "project.name",
+      "type": "string",
+      "value": "\"agent-demo\"",
+      "masked": false
+    },
+    {
+      "key": "project.port_2",
+      "type": "integer",
+      "value": "8080",
+      "masked": false
+    }
+  ],
+  "manifest_truncated": false
+}

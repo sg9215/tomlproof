@@ -1,0 +1,53 @@
+# clean.toml - every construct legal TOML 1.0, zero findings.
+# The loads-as manifest in the report proves the types that a loader
+# materializes: hex, octal, binary, underscores, float forms, the
+# full date-time family, arrays of tables, quoted keys.
+
+title = "service-config"
+enabled = true
+retries = 3
+timeout_s = 30
+port = 8080
+mask = 0o755
+flags = 0b1010
+checksum = 0xDEAD_BEEF
+readable = 1_000_000
+ratio = 0.25
+tiny = 6.626e-34
+limit = 1e2
+temperature = -12.5
+positive = +0.5
+notanumber = nan
+neg_inf = -inf
+
+published = 1979-05-27T07:32:00Z
+shipped = 1979-05-27T00:32:00-07:00
+written = 1979-05-27 07:32:00.999999+07:00
+birthday = 1979-05-27
+alarm = 07:32:00
+nap = 07:32:00.5
+
+tags = ["a", "b", "c"]
+ports = [8000, 8001, 8002]
+matrix = [
+  1,
+  2,        # comments live inside multi-line arrays
+  3,
+]
+nested = [[1, 2], [3, 4]]
+
+[server]
+host = "localhost"
+"quoted key" = "value"
+'literal key' = "also fine"
+
+[server.auth]
+token_lifetime = 3600
+
+[[users]]
+name = "alice"
+roles = ["admin"]
+
+[[users]]
+name = "bob"
+roles = ["reader"]

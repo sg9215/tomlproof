@@ -1,0 +1,205 @@
+{
+  "tool": "tomlproof",
+  "version": "1.0.0",
+  "file": "tables.toml",
+  "sha256": "e2e630c1a0967b33b465a728c487446e4d01bc580028c312f284d5c259e20cf9",
+  "bytes": 1287,
+  "lines": 50,
+  "stats": {
+    "tables": 16,
+    "keys": 16,
+    "arrays": 0,
+    "aots": 3,
+    "max_depth": 1
+  },
+  "verdict": "BROKEN",
+  "risk_score": 100,
+  "finding_count": 7,
+  "findings_by_severity": {
+    "high": 7,
+    "medium": 0,
+    "info": 0
+  },
+  "findings_by_code": {
+    "TP-001": 1,
+    "TP-002": 3,
+    "TP-003": 2,
+    "TP-004": 1
+  },
+  "credential_values_masked": 0,
+  "budgets": {
+    "max_bytes": 4194304,
+    "max_lines": 100000,
+    "max_line_bytes": 16384,
+    "max_depth": 128,
+    "max_nodes": 200000,
+    "max_findings": 400,
+    "manifest_cap": 400
+  },
+  "findings": [
+    {
+      "code": "TP-003",
+      "title": "table-redefinition",
+      "severity": "high",
+      "family": "keys",
+      "line": 7,
+      "col": 2,
+      "evidence": "reezes table a<U+000A>[a]                         # TP-003: a a",
+      "detail": "Table [a] is defined twice (first definition at line 6). TOML tables are defined once - the spec quote is 'you cannot define a table more than once'.",
+      "remedy": "A [table] header defines a table that already exists (explicitly or via dotted keys), or extends a table that was created as an inline-table value. TOML tables are defined once; merge the entries or rename."
+    },
+    {
+      "code": "TP-003",
+      "title": "table-redefinition",
+      "severity": "high",
+      "family": "keys",
+      "line": 11,
+      "col": 2,
+      "evidence": "[c]<U+000A>x = 1<U+000A>[c]                         # TP-003: pla",
+      "detail": "Table [c] is defined twice (first definition at line 9). TOML tables are defined once - the spec quote is 'you cannot define a table more than once'.",
+      "remedy": "A [table] header defines a table that already exists (explicitly or via dotted keys), or extends a table that was created as an inline-table value. TOML tables are defined once; merge the entries or rename."
+    },
+    {
+      "code": "TP-004",
+      "title": "array-table-mismatch",
+      "severity": "high",
+      "family": "keys",
+      "line": 17,
+      "col": 3,
+      "evidence": "x = 1<U+000A>[[d]]                       # TP-004: [d] ",
+      "detail": "[[d]] and [d] collide: an array of tables and a plain table cannot occupy the same path.",
+      "remedy": "[[table]] and [table] forms collide on the same path (an array of tables used where a plain table was defined, or vice versa). Pick one form."
+    },
+    {
+      "code": "TP-002",
+      "title": "dotted-key-collision",
+      "severity": "high",
+      "family": "keys",
+      "line": 21,
+      "col": 4,
+      "evidence": "f = 1<U+000A>[e.f.g]                     # TP-002: e.f h",
+      "detail": "Header path walks through 'f' which holds a value, not a table.",
+      "remedy": "A dotted key path walks through a value that is not a table (a.b = 1 then a.b.c = 2), or assigns a value where a table already lives. Fix the key so paths and values never occupy the same spot."
+    },
+    {
+      "code": "TP-002",
+      "title": "dotted-key-collision",
+      "severity": "high",
+      "family": "keys",
+      "line": 25,
+      "col": 4,
+      "evidence": "h = \"value\"<U+000A>[g.h.i]                     # TP-002: path ",
+      "detail": "Header path walks through 'h' which holds a value, not a table.",
+      "remedy": "A dotted key path walks through a value that is not a table (a.b = 1 then a.b.c = 2), or assigns a value where a table already lives. Fix the key so paths and values never occupy the same spot."
+    },
+    {
+      "code": "TP-002",
+      "title": "dotted-key-collision",
+      "severity": "high",
+      "family": "keys",
+      "line": 32,
+      "col": 3,
+      "evidence": "a.b = 1<U+000A>a.b.c = 2                   # TP-002: a.b ",
+      "detail": "Dotted key path walks through 'b' which holds a value, not a table.",
+      "remedy": "A dotted key path walks through a value that is not a table (a.b = 1 then a.b.c = 2), or assigns a value where a table already lives. Fix the key so paths and values never occupy the same spot."
+    },
+    {
+      "code": "TP-001",
+      "title": "duplicate-key",
+      "severity": "high",
+      "family": "keys",
+      "line": 36,
+      "col": 1,
+      "evidence": "dup = 1<U+000A>dup = 2                     # TP-001: du",
+      "detail": "Key 'dup' is defined twice in this table (first assignment at line 35). Duplicate keys are a hard TOML error.",
+      "remedy": "The same key is defined twice in the same table. TOML forbids duplicate keys; every conforming parser rejects the whole document. Rename one key or delete the stale line."
+    }
+  ],
+  "loads_as": [
+    {
+      "key": "a.b",
+      "type": "integer",
+      "value": "1",
+      "masked": false
+    },
+    {
+      "key": "c.sub.y",
+      "type": "integer",
+      "value": "2",
+      "masked": false
+    },
+    {
+      "key": "c.x",
+      "type": "integer",
+      "value": "1",
+      "masked": false
+    },
+    {
+      "key": "d.x",
+      "type": "integer",
+      "value": "1",
+      "masked": false
+    },
+    {
+      "key": "e.f",
+      "type": "integer",
+      "value": "1",
+      "masked": false
+    },
+    {
+      "key": "fruit.name",
+      "type": "string",
+      "value": "\"apple\"",
+      "masked": false
+    },
+    {
+      "key": "fruit.name",
+      "type": "string",
+      "value": "\"banana\"",
+      "masked": false
+    },
+    {
+      "key": "fruit.variety.name",
+      "type": "string",
+      "value": "\"red delicious\"",
+      "masked": false
+    },
+    {
+      "key": "g.h",
+      "type": "string",
+      "value": "\"value\"",
+      "masked": false
+    },
+    {
+      "key": "g.inline",
+      "type": "table",
+      "value": "{ k=('integer', 1) }",
+      "masked": false
+    },
+    {
+      "key": "j.a.b",
+      "type": "integer",
+      "value": "1",
+      "masked": false
+    },
+    {
+      "key": "k.dup",
+      "type": "integer",
+      "value": "1",
+      "masked": false
+    },
+    {
+      "key": "x.y.r",
+      "type": "integer",
+      "value": "2",
+      "masked": false
+    },
+    {
+      "key": "x.y.z.w.q",
+      "type": "integer",
+      "value": "1",
+      "masked": false
+    }
+  ],
+  "manifest_truncated": false
+}

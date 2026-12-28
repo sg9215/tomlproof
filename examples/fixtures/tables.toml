@@ -1,0 +1,50 @@
+# tables.toml - the definition state machine. TOML's hardest rules:
+# you cannot define a table twice, dotted keys freeze their parents,
+# inline tables are immutable, and [[a]] / [a] never mix.
+# tomllib stops at the first violation; tomlproof proves all of them.
+
+a.b = 1                    # dotted key: creates a.b, freezes table a
+[a]                         # TP-003: a already defined via dotted keys
+
+[c]
+x = 1
+[c]                         # TP-003: plain duplicate table
+[c.sub]
+y = 2
+
+[d]
+x = 1
+[[d]]                       # TP-004: [d] exists; [[d]] is a mismatch
+
+[e]
+f = 1
+[e.f.g]                     # TP-002: e.f holds a value, not a table
+
+[g]
+h = "value"
+[g.h.i]                     # TP-002: path walks through the value h
+
+inline = {k = 1}
+[inline.j]                  # TP-003: inline tables cannot be extended
+
+[j]
+a.b = 1
+a.b.c = 2                   # TP-002: a.b is a value, not a table
+
+[k]
+dup = 1
+dup = 2                     # TP-001: duplicate key in one table
+
+# the legal counterpart, for contrast - no findings below
+[x.y.z.w]
+q = 1
+[x]                          # defining the super-table afterwards is ok
+[x.y]
+r = 2
+
+[[fruit]]
+name = "apple"
+[[fruit]]
+name = "banana"
+[fruit.variety]              # attaches to the LAST array element
+name = "red delicious"

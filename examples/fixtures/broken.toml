@@ -1,0 +1,42 @@
+# broken.toml - the trap tour. Every construct here is a hard TOML 1.0
+# error; tomllib would stop at the first one. tomlproof recovers after
+# each and reports every one with line:col evidence.
+
+[project]
+name = "agent-demo"
+version = 0.1.5            # TP-012: YAML truthy? no - a bare number
+                            # where a string was expected is TP-022;
+                            # the truthy refugees live below
+debug = True                # TP-012 truthy refugee from YAML
+listen = on                 # TP-012 again
+octal_habit = 0755          # TP-007 leading zero (NOT octal: hard error)
+port_2 = 8080
+huge = 92233720368547758070  # TP-008 beyond 64-bit: Python loads it,
+                              # Rust/Go/C consumers reject the file
+bad_us = 1__0               # TP-009 underscore not between digits
+frac = .5                   # TP-010 needs digits both sides of the dot
+frac2 = 5.                 # TP-010 same
+special = +Inf              # TP-011 must be lowercase +inf
+esc = "bad \q escape"      # TP-018 no \q in TOML
+one11 = "\uD800"           # TP-019 surrogate code point
+ctrl = "raw  control"       # TP-016 raw U+0001 in basic string
+open_str = "never closed   # TP-017 runs to end of line
+launched = 2026-02-30      # TP-014 Feb 30 does not exist
+seen = 2026-13-01T10:00:00Z # TP-014 month 13
+clock = 24:00:00           # TP-014 hour 24
+half = 1979-05-27T07:32    # TP-013 TOML 1.0 requires seconds
+inline = {
+  a = 1,
+}                 # TP-021 newline + trailing comma (1.1 only)
+inline2 = {a = 1,}          # TP-021 trailing comma (1.1 only)
+keys = [1, 2                # TP-022 array never closes
+
+[server]
+host = "a"
+host = "b"                 # TP-001 duplicate key
+
+[server]                    # TP-003 table defined twice
+
+[agent]
+api = "ghp_"               # value too short to mask; not a credential
+pi = 3.14159265358979

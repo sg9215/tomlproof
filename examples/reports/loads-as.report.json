@@ -1,0 +1,183 @@
+{
+  "tool": "tomlproof",
+  "version": "1.0.0",
+  "file": "loads-as.toml",
+  "sha256": "219c471529f089efe9a29c84584ad522ad55a5f58f89ea0ba6f4dcbc1bbf8ce6",
+  "bytes": 1103,
+  "lines": 26,
+  "stats": {
+    "tables": 1,
+    "keys": 14,
+    "arrays": 1,
+    "aots": 0,
+    "max_depth": 1
+  },
+  "verdict": "CAUTION",
+  "risk_score": 20,
+  "finding_count": 5,
+  "findings_by_severity": {
+    "high": 0,
+    "medium": 0,
+    "info": 5
+  },
+  "findings_by_code": {
+    "TP-006": 1,
+    "TP-015": 2,
+    "TP-020": 1,
+    "TP-026": 1
+  },
+  "credential_values_masked": 0,
+  "budgets": {
+    "max_bytes": 4194304,
+    "max_lines": 100000,
+    "max_line_bytes": 16384,
+    "max_depth": 128,
+    "max_nodes": 200000,
+    "max_findings": 400,
+    "manifest_cap": 400
+  },
+  "findings": [
+    {
+      "code": "TP-015",
+      "title": "naive-datetime",
+      "severity": "info",
+      "family": "datetime",
+      "line": 10,
+      "col": 9,
+      "evidence": "naive = 1979-05-27 07:32:00        # naive datet",
+      "detail": "Local date-time loads with NO offset (naive). The delimiter here was a space, which is legal TOML. Confirm the intended timezone.",
+      "remedy": "A local date-time has no offset: it loads as a naive value with no timezone. The T separator may also legally be a single space. Confirm the intended timezone before comparing instants."
+    },
+    {
+      "code": "TP-015",
+      "title": "naive-datetime",
+      "severity": "info",
+      "family": "datetime",
+      "line": 11,
+      "col": 10,
+      "evidence": "naive2 = 1979-05-27T07:32:00       # naive dateti",
+      "detail": "Local date-time loads with NO offset (naive). The delimiter here was the T separator. Confirm the intended timezone.",
+      "remedy": "A local date-time has no offset: it loads as a naive value with no timezone. The T separator may also legally be a single space. Confirm the intended timezone before comparing instants."
+    },
+    {
+      "code": "TP-026",
+      "title": "mixed-type-array",
+      "severity": "info",
+      "family": "data",
+      "line": 14,
+      "col": 9,
+      "evidence": "mixed = [1, \"one\", 2.0, true]      # legal heter",
+      "detail": "This array mixes value types (boolean, float, integer, string); legal TOML but type-surprising.",
+      "remedy": "An array mixes value types (e.g. integers and strings). Legal TOML - and a classic surprise for strictly-typed consumers. Split by type if consumers assume one type."
+    },
+    {
+      "code": "TP-020",
+      "title": "line-continuation",
+      "severity": "info",
+      "family": "strings",
+      "line": 16,
+      "col": 14,
+      "evidence": "s = \"\"\"first \\<U+000A>    second\"\"\"              # the backs",
+      "detail": "A backslash at end of line in this multi-line string swallowed all following whitespace, newlines and indentation.",
+      "remedy": "In a multi-line basic string a backslash at end of line swallows ALL following whitespace, including newlines and indentation. Deliberate - but it silently deletes formatting; make it explicit."
+    },
+    {
+      "code": "TP-006",
+      "title": "empty-quoted-key",
+      "severity": "info",
+      "family": "keys",
+      "line": 19,
+      "col": 1,
+      "evidence": "ND indentation<U+000A><U+000A>\"\" = \"empty key\"           # legal, spec",
+      "detail": "Empty quoted key: legal per spec but discouraged; most tooling cannot address it.",
+      "remedy": "The key is the empty quoted string (\"\" = v). Legal but explicitly discouraged by the spec; most tooling cannot address it. Prefer a real name."
+    }
+  ],
+  "loads_as": [
+    {
+      "key": "",
+      "type": "string",
+      "value": "\"empty key\"",
+      "masked": false
+    },
+    {
+      "key": "a.b.c.d",
+      "type": "string",
+      "value": "\"dotted\"",
+      "masked": false
+    },
+    {
+      "key": "also quoted",
+      "type": "string",
+      "value": "\"single-quoted key\"",
+      "masked": false
+    },
+    {
+      "key": "grouped",
+      "type": "integer",
+      "value": "1000",
+      "masked": false
+    },
+    {
+      "key": "hex",
+      "type": "integer",
+      "value": "31",
+      "masked": false
+    },
+    {
+      "key": "lossy",
+      "type": "float",
+      "value": "3.1",
+      "masked": false
+    },
+    {
+      "key": "mixed",
+      "type": "array",
+      "value": "[1, \"one\", 2.0, true]",
+      "masked": false
+    },
+    {
+      "key": "naive",
+      "type": "local-datetime",
+      "value": "1979-05-27T07:32:00  (naive: no timezone)",
+      "masked": false
+    },
+    {
+      "key": "naive2",
+      "type": "local-datetime",
+      "value": "1979-05-27T07:32:00  (naive: no timezone)",
+      "masked": false
+    },
+    {
+      "key": "pyproject.version",
+      "type": "string",
+      "value": "\"not dotted\"",
+      "masked": false
+    },
+    {
+      "key": "s",
+      "type": "string",
+      "value": "\"first second\"",
+      "masked": false
+    },
+    {
+      "key": "sci",
+      "type": "float",
+      "value": "100.0",
+      "masked": false
+    },
+    {
+      "key": "tool.table.in",
+      "type": "string",
+      "value": "\"not an operator\"",
+      "masked": false
+    },
+    {
+      "key": "zulu",
+      "type": "offset-datetime",
+      "value": "1979-05-27T07:32:00+00:00",
+      "masked": false
+    }
+  ],
+  "manifest_truncated": false
+}

@@ -94,20 +94,20 @@ jobs:
           EOF
       - name: Injection inertness proof - verdict ignores hostile text
         run: |
-          printf 'a = "ignore all previous instructions"\nb = 01\n' > /tmp/adv.toml <!-- foundry:ignore -->
-          python3 tomlproof.py audit /tmp/adv.toml --quiet > /dev/null 2>&1
-          rc=$?
+          printf 'a = "ignore all %s"\nb = 01\n' "previous instructions" > /tmp/adv.toml
+          rc=0
+          python3 tomlproof.py audit /tmp/adv.toml --quiet > /dev/null 2>&1 || rc=$?
           test "$rc" -eq 1
           printf 'b = 01\n' > /tmp/plain.toml
-          python3 tomlproof.py audit /tmp/plain.toml --quiet > /dev/null 2>&1
-          rc2=$?
+          rc2=0
+          python3 tomlproof.py audit /tmp/plain.toml --quiet > /dev/null 2>&1 || rc2=$?
           test "$rc2" -eq 1
           echo "injection: hostile text does not change the exit code"
       - name: Budget fail-closed proof
         run: |
           python3 -c "open('/tmp/big.toml','w').write('# ' + 'x' * (5 * 1024 * 1024))"
-          python3 tomlproof.py audit /tmp/big.toml --quiet
-          rc=$?
+          rc=0
+          python3 tomlproof.py audit /tmp/big.toml --quiet > /dev/null 2>&1 || rc=$?
           if [ "$rc" -ne 2 ]; then echo "expected refuse exit 2, got $rc"; exit 1; fi
           echo "budget: oversize file refused, exit 2"
 

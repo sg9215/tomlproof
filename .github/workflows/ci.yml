@@ -59,8 +59,9 @@ jobs:
         run: |
           for f in clean:0 loads-as:1 broken:1 tables:1 hostile:1; do
             name="${f%%:*}"; want="${f##*:}"
-            python3 tomlproof.py audit "examples/fixtures/$name.toml" --quiet
-            rc=$?
+            rc=0
+            python3 tomlproof.py audit "examples/fixtures/$name.toml" \
+              --quiet || rc=$?
             if [ "$rc" -ne "$want" ]; then
               echo "fixture $name: expected exit $want, got $rc"; exit 1
             fi

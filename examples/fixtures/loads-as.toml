@@ -1,0 +1,26 @@
+# loads-as.toml - valid TOML 1.0 that does not load the way it looks.
+# Every line below is legal; the audit returns CAUTION and the
+# loads-as manifest shows exactly what a loader materializes.
+
+hex = 0x1F                  # loads as integer 31, not a string
+grouped = 1_000             # loads as integer 1000
+sci = 1e2                   # loads as FLOAT 100.0, not integer 100
+lossy = 3.10                # loads as float 3.1 - the .10 is gone
+
+naive = 1979-05-27 07:32:00        # naive datetime: space is a legal T
+naive2 = 1979-05-27T07:32:00       # naive datetime: no offset, no tz
+zulu = 1979-05-27T07:32:00z         # lowercase z is legal RFC 3339
+
+mixed = [1, "one", 2.0, true]      # legal heterogeneous array
+
+s = """first \
+    second"""              # the backslash ate the newline AND indentation
+
+"" = "empty key"           # legal, spec-discouraged
+"pyproject.version" = "not dotted"   # quoted key with dots: ONE key
+'also quoted' = "single-quoted key"
+
+a.b.c.d = "dotted"         # auto-creates tables a, a.b, a.b.c
+
+[tool.table]
+in = "not an operator"     # 'in' is a fine bare key

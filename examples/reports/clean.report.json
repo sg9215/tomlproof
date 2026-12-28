@@ -1,0 +1,242 @@
+{
+  "tool": "tomlproof",
+  "version": "1.0.0",
+  "file": "clean.toml",
+  "sha256": "83909111dd6f40fd32a5e25394a528f2fa70777b5261921ac395f767651fafb7",
+  "bytes": 1041,
+  "lines": 53,
+  "stats": {
+    "tables": 2,
+    "keys": 34,
+    "arrays": 8,
+    "aots": 2,
+    "max_depth": 2
+  },
+  "verdict": "CLEAN",
+  "risk_score": 0,
+  "finding_count": 0,
+  "findings_by_severity": {
+    "high": 0,
+    "medium": 0,
+    "info": 0
+  },
+  "findings_by_code": {},
+  "credential_values_masked": 0,
+  "budgets": {
+    "max_bytes": 4194304,
+    "max_lines": 100000,
+    "max_line_bytes": 16384,
+    "max_depth": 128,
+    "max_nodes": 200000,
+    "max_findings": 400,
+    "manifest_cap": 400
+  },
+  "findings": [],
+  "loads_as": [
+    {
+      "key": "alarm",
+      "type": "local-time",
+      "value": "07:32:00  (naive: no timezone)",
+      "masked": false
+    },
+    {
+      "key": "birthday",
+      "type": "local-date",
+      "value": "1979-05-27  (naive: no timezone)",
+      "masked": false
+    },
+    {
+      "key": "checksum",
+      "type": "integer",
+      "value": "3735928559",
+      "masked": false
+    },
+    {
+      "key": "enabled",
+      "type": "boolean",
+      "value": "true",
+      "masked": false
+    },
+    {
+      "key": "flags",
+      "type": "integer",
+      "value": "10",
+      "masked": false
+    },
+    {
+      "key": "limit",
+      "type": "float",
+      "value": "100.0",
+      "masked": false
+    },
+    {
+      "key": "mask",
+      "type": "integer",
+      "value": "493",
+      "masked": false
+    },
+    {
+      "key": "matrix",
+      "type": "array",
+      "value": "[1, 2, 3]",
+      "masked": false
+    },
+    {
+      "key": "nap",
+      "type": "local-time",
+      "value": "07:32:00.500000  (naive: no timezone)",
+      "masked": false
+    },
+    {
+      "key": "neg_inf",
+      "type": "float",
+      "value": "-inf",
+      "masked": false
+    },
+    {
+      "key": "nested",
+      "type": "array",
+      "value": "[[1, 2], [3, 4]]",
+      "masked": false
+    },
+    {
+      "key": "notanumber",
+      "type": "float",
+      "value": "nan",
+      "masked": false
+    },
+    {
+      "key": "port",
+      "type": "integer",
+      "value": "8080",
+      "masked": false
+    },
+    {
+      "key": "ports",
+      "type": "array",
+      "value": "[8000, 8001, 8002]",
+      "masked": false
+    },
+    {
+      "key": "positive",
+      "type": "float",
+      "value": "0.5",
+      "masked": false
+    },
+    {
+      "key": "published",
+      "type": "offset-datetime",
+      "value": "1979-05-27T07:32:00+00:00",
+      "masked": false
+    },
+    {
+      "key": "ratio",
+      "type": "float",
+      "value": "0.25",
+      "masked": false
+    },
+    {
+      "key": "readable",
+      "type": "integer",
+      "value": "1000000",
+      "masked": false
+    },
+    {
+      "key": "retries",
+      "type": "integer",
+      "value": "3",
+      "masked": false
+    },
+    {
+      "key": "server.auth.token_lifetime",
+      "type": "integer",
+      "value": "3600",
+      "masked": false
+    },
+    {
+      "key": "server.host",
+      "type": "string",
+      "value": "\"localhost\"",
+      "masked": false
+    },
+    {
+      "key": "server.literal key",
+      "type": "string",
+      "value": "\"also fine\"",
+      "masked": false
+    },
+    {
+      "key": "server.quoted key",
+      "type": "string",
+      "value": "\"value\"",
+      "masked": false
+    },
+    {
+      "key": "shipped",
+      "type": "offset-datetime",
+      "value": "1979-05-27T00:32:00-07:00",
+      "masked": false
+    },
+    {
+      "key": "tags",
+      "type": "array",
+      "value": "[\"a\", \"b\", \"c\"]",
+      "masked": false
+    },
+    {
+      "key": "temperature",
+      "type": "float",
+      "value": "-12.5",
+      "masked": false
+    },
+    {
+      "key": "timeout_s",
+      "type": "integer",
+      "value": "30",
+      "masked": false
+    },
+    {
+      "key": "tiny",
+      "type": "float",
+      "value": "6.626e-34",
+      "masked": false
+    },
+    {
+      "key": "title",
+      "type": "string",
+      "value": "\"service-config\"",
+      "masked": false
+    },
+    {
+      "key": "users.name",
+      "type": "string",
+      "value": "\"alice\"",
+      "masked": false
+    },
+    {
+      "key": "users.name",
+      "type": "string",
+      "value": "\"bob\"",
+      "masked": false
+    },
+    {
+      "key": "users.roles",
+      "type": "array",
+      "value": "[\"admin\"]",
+      "masked": false
+    },
+    {
+      "key": "users.roles",
+      "type": "array",
+      "value": "[\"reader\"]",
+      "masked": false
+    },
+    {
+      "key": "written",
+      "type": "offset-datetime",
+      "value": "1979-05-27T07:32:00.999999+07:00",
+      "masked": false
+    }
+  ],
+  "manifest_truncated": false
+}
